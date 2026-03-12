@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen - Menu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background-color: #F8FAFC;
+    }
+    
+    .menu-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .menu-header h1 {
+      color: #2563EB;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+    
+    .menu-header p {
+      color: #64748B;
+      font-size: 1.1rem;
+    }
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .menu-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-card-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #f0f0f0;
+    }
+
+    .menu-card-image-placeholder {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #E0E7FF 0%, #F0F9FF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    
+    .menu-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .menu-card h3 {
+      color: #1E293B;
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    
+    .price {
+      color: #2563EB;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin: 0.8rem 0;
+    }
+    
+    .menu-card p {
+      color: #64748B;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      min-height: 40px;
+    }
+    
+    .cta2 {
+      width: 100%;
+      padding: 0.8rem;
+      background: #10B981;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    
+    .cta2:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+      background: #059669;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .category-section {
+      margin-bottom: 3rem;
+    }
+
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #2563EB;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 3px solid #2563EB;
+      text-transform: capitalize;
+    }
+
+    .category-icon {
+      display: inline-block;
+      margin-right: 0.5rem;
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🍽️ SMART CANTEEN</div>
+    <nav id="user-nav">
+      <a href="main.html">🏠 Home</a>
+      <a id="my-orders-link" href="my-orders.html" class="hidden">📦 My Orders</a>
+    </nav>
+  </header>
+
+  <div class="menu-container">
+    <div class="menu-header">
+      <h1>Our Delicious Menu</h1>
+      <p>Explore our fresh and delicious food options</p>
+    </div>
+    
+    <div id="categoriesContainer"></div>
+    
+    <div style="text-align: center;">
+      <a href="order.html" class="cta2" style="max-width: 300px; display: inline-block;">
+        🛒 Proceed to Order
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Show "My Orders" link if user is logged in
+    document.addEventListener("DOMContentLoaded", () => {
+      const userId = localStorage.getItem("userId");
+      const myOrdersLink = document.getElementById("my-orders-link");
+      
+      if (userId && myOrdersLink) {
+        myOrdersLink.classList.remove("hidden");
+      }
+    });
+
+    async function loadMenu() {
+      try {
+        const res = await fetch("http://localhost:5000/api/menu");
+        if (!res.ok) throw new Error("Failed to fetch menu");
+        const menuItems = await res.json();
+
+        const container = document.getElementById("categoriesContainer");
+        container.innerHTML = "";
+
+        if (menuItems.length === 0) {
+          container.innerHTML = '<div class="empty-state"><p>📭 No menu items available yet.</p></div>';
+          return;
+        }
+
+        // Group items by category
+        const categories = {
+          veg: { name: 'Vegetarian', icon: '🥬', items: [] },
+          'non-veg': { name: 'Non-Vegetarian', icon: '🍗', items: [] },
+          snacks: { name: 'Snacks', icon: '🥖', items: [] },
+          beverages: { name: 'Beverages', icon: '🥤', items: [] }
+        };
+
+        menuItems.forEach(item => {
+          const category = item.category || 'snacks';
+          if (categories[category]) {
+            categories[category].items.push(item);
+          }
+        });
+
+        // Render each category
+        Object.entries(categories).forEach(([key, category]) => {
+          if (category.items.length > 0) {
+            const categorySection = document.createElement("div");
+            categorySection.className = "category-section";
+            
+            const categoryTitle = document.createElement("h2");
+            categoryTitle.className = "category-title";
+            categoryTitle.innerHTML = `<span class="category-icon">${category.icon}</span>${category.name}`;
+            categorySection.appendChild(categoryTitle);
+            
+            const menuGrid = document.createElement("div");
+            menuGrid.className = "menu-grid";
+            
+            category.items.forEach(item => {
+              const card = document.createElement("div");
+              card.className = "menu-card";
+              
+              // Different icons for different categories
+              const categoryIcons = {
+                'veg': '🥗',
+                'non-veg': '🍗',
+                'snacks': '🥖',
+                'beverages': '🥤',
+                'default': '🍽️'
+              };
+              const icon = categoryIcons[item.category] || categoryIcons['default'];
+              
+              // Only show image if image_url exists and is not empty
+              let imageHTML = '';
+              if (item.image_url && item.image_url.trim()) {
+                imageHTML = `<img src="${item.image_url}" alt="${item.name}" class="menu-card-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`;
+              }
+              
+              const placeholderHTML = `<div class="menu-card-image-placeholder" style="${item.image_url && item.image_url.trim() ? 'display:none;' : 'display:flex;'}">${icon}</div>`;
+              
+              card.innerHTML = `
+                ${imageHTML}
+                ${placeholderHTML}
+                <div class="menu-card-body">
+                  <h3>${item.name}</h3>
+                  <div class="price">₹${parseFloat(item.price).toFixed(2)}</div>
+                </div>
+              `;
+              menuGrid.appendChild(card);
+            });
+            
+            categorySection.appendChild(menuGrid);
+            container.appendChild(categorySection);
+          }
+        });
+      } catch (err) {
+        console.error("Error loading menu:", err);
+        document.getElementById("categoriesContainer").innerHTML = '<div class="empty-state"><p>⚠️ Failed to load menu. Please try again.</p></div>';
+      }
+    }
+    loadMenu();
+  </script>
+</body>
+</html>

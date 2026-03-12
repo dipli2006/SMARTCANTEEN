@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopkeeper Dashboard</title>
+  <style>
+    body {
+      font-size: 15px;
+      background-color: #F8FAFC;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1E293B;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #2563EB;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    table th, table td {
+      padding: 1.2rem;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+    }
+
+    table th {
+      background: #2563EB;
+      color: white;
+      font-weight: 700;
+    }
+
+    table tr:hover {
+      background: #F0F9FF;
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    form input, form button, form select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid #E2E8F0;
+      outline: none;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    form input {
+      flex: 1;
+      min-width: 120px;
+      background: white;
+    }
+    
+    form input:focus, form select:focus {
+      border-color: #2563EB;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    form button {
+      background: #2563EB;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    #menuList div {
+      background: #F0F4FF;
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(99, 102, 241, 0.1);
+    }
+
+    #menuList button {
+      background: #10B981;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    #menuList button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.2);
+    }
+
+    .category-section {
+      margin-top: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .category-header {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #2563EB;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #2563EB;
+    }
+
+    form select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 2px solid rgba(99, 102, 241, 0.2);
+      outline: none;
+      font-size: 14px;
+      flex: 1;
+      min-width: 120px;
+      background: var(--white);
+      color: #1E293B;
+    }
+
+    /* Inline category add-form styles */
+    .category-section form {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .category-section input.cat-name,
+    .category-section input.cat-price,
+    .category-section input.cat-desc,
+    .category-section input.cat-image {
+      padding: 8px;
+      border-radius: 6px;
+      border: 2px solid rgba(99, 102, 241, 0.2);
+      background: var(--white);
+      color: #1E293B;
+      transition: all 0.3s ease;
+    }
+    
+    .category-section input:focus {
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .category-section button.cat-add-btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #2563EB;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .category-section button.cat-add-btn[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .category-section button.cat-add-btn:hover:not([disabled]) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 All Customer Orders</h1>
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Roll No</th>
+        <th>Items</th>
+        <th>Distance (Priority)</th>
+        <th>Status</th>
+        <th>Placed At</th>
+        <th>Update Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <hr>
+<h1>🍽️ Menu Management</h1>
+
+<h3>Current Menu</h3>
+<div id="menuByCategory"></div>
+
+
+  <script>
+    // KEC Foodcourt coordinates (Kongu Engineering College)
+    const CANTEEN_LAT = 11.2726352;
+    const CANTEEN_LNG = 77.6067879;
+
+    // Haversine formula to calculate distance in meters
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000; // Earth's radius in meters
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatDistance(meters) {
+      if (meters < 1000) {
+        return Math.round(meters) + 'm';
+      } else {
+        return (meters / 1000).toFixed(2) + 'km';
+      }
+    }
+
+    function loadOrders() {
+      fetch("http://localhost:5000/api/orders")
+        .then(res => res.json())
+        .then(orders => {
+          // Add distance to each order
+          const ordersWithDistance = orders.map(order => {
+            let distance = null;
+            if (order.latitude && order.longitude) {
+              distance = calculateDistance(CANTEEN_LAT, CANTEEN_LNG, order.latitude, order.longitude);
+            }
+            return { ...order, distance };
+          });
+
+          // Sort by distance (closest first), then by order time (older first)
+          ordersWithDistance.sort((a, b) => {
+            // Orders without location go to the end
+            if (!a.distance) return 1;
+            if (!b.distance) return -1;
+            
+            // Sort by distance
+            if (a.distance !== b.distance) {
+              return a.distance - b.distance;
+            }
+            
+            // If same distance, sort by order time (older first)
+            return new Date(a.created_at) - new Date(b.created_at);
+          });
+
+          const tbody = document.querySelector("#ordersTable tbody");
+          tbody.innerHTML = "";
+
+          ordersWithDistance.forEach(order => {
+            const tr = document.createElement("tr");
+            
+            // Build items list
+            const itemsList = order.items.map(item => `${item.item_name} × ${item.quantity}`).join(", ");
+            
+            // Format distance display
+            const distanceDisplay = order.distance ? `🚶 ${formatDistance(order.distance)}` : '📍 No location';
+
+            tr.innerHTML = `
+              <td>${order.id}</td>
+              <td>${order.username}</td>
+              <td>${order.rollno || 'N/A'}</td>
+              <td>${itemsList}</td>
+              <td>${distanceDisplay}</td>
+              <td>${order.status}</td>
+              <td>${new Date(order.created_at).toLocaleString()}</td>
+              <td>
+                <select onchange="updateStatus(${order.id}, this.value)">
+                  <option value="">Change</option>
+                  <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                  <option value="Completed" ${order.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                  <option value="Cancelled" ${order.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                </select>
+              </td>
+            `;
+
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(err => {
+          console.error("Error loading orders:", err);
+          alert("Failed to load orders.");
+        });
+    }
+
+    function updateStatus(orderId, newStatus) {
+  console.log("Sending status update:", { orderId, newStatus });
+
+  fetch(`http://localhost:5000/api/orders/${orderId}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ status: newStatus })
+  })
+    .then(res => res.json())
+    .then(data => {
+      console.log("Response from backend:", data);
+      if (data.success) {
+        alert(`✅ Order #${orderId} status updated to: ${newStatus}`);
+        loadOrders();
+      } else {
+        alert("Update failed.");
+      }
+    })
+    .catch(err => {
+      console.error("Error updating order:", err);
+      alert("Error updating status.");
+    });
+}
+
+  // Load Menu Items
+  function loadMenu() {
+    console.log('📋 loadMenu() called');
+    fetch("http://localhost:5000/api/menu")
+      .then(res => res.json())
+      .then(menu => {
+        const container = document.getElementById("menuByCategory");
+        container.innerHTML = "";
+
+        // Group items by category
+        const categories = {
+          veg: { name: 'Vegetarian', icon: '🥬', items: [] },
+          'non-veg': { name: 'Non-Vegetarian', icon: '🍗', items: [] },
+          snacks: { name: 'Snacks', icon: '🥖', items: [] },
+          beverages: { name: 'Beverages', icon: '🥤', items: [] }
+        };
+
+        menu.forEach(item => {
+          const category = item.category || 'snacks';
+          if (categories[category]) {
+            categories[category].items.push(item);
+          }
+        });
+
+        // Render each category
+        Object.entries(categories).forEach(([key, category]) => {
+            const categoryDiv = document.createElement("div");
+            categoryDiv.className = "category-section";
+            
+            const categoryHeader = document.createElement("div");
+            categoryHeader.className = "category-header";
+            categoryHeader.innerHTML = `${category.icon} ${category.name}`;
+            categoryDiv.appendChild(categoryHeader);
+            
+            const table = document.createElement("table");
+            table.border = "1";
+            table.innerHTML = `
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Image URL</th>
+                  <th>Category</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            `;
+            
+            const tbody = table.querySelector("tbody");
+            category.items.forEach(item => {
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+                <td><input value="${item.name}" onchange="editMenuItem(${item.id}, 'name', this.value)"></td>
+                <td><input type="number" step="0.01" value="${item.price}" onchange="editMenuItem(${item.id}, 'price', this.value)"></td>
+                <td><input type="text" value="${item.image_url || ''}" placeholder="Image URL" onchange="editMenuItem(${item.id}, 'image_url', this.value)" style="min-width: 250px;"></td>
+                <td>
+                  <select onchange="editMenuItem(${item.id}, 'category', this.value)" style="padding: 5px; border-radius: 4px;">
+                    <option value="veg" ${item.category === 'veg' ? 'selected' : ''}>Vegetarian</option>
+                    <option value="non-veg" ${item.category === 'non-veg' ? 'selected' : ''}>Non-Vegetarian</option>
+                    <option value="snacks" ${item.category === 'snacks' ? 'selected' : ''}>Snacks</option>
+                    <option value="beverages" ${item.category === 'beverages' ? 'selected' : ''}>Beverages</option>
+                  </select>
+                </td>
+                <td><button onclick="deleteMenuItem(${item.id})">Delete</button></td>
+              `;
+              tbody.appendChild(tr);
+            });
+            
+            categoryDiv.appendChild(table);
+
+            // Inline add-item form for this category
+            const addForm = document.createElement("form");
+            addForm.style = "display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center;";
+            addForm.innerHTML = `
+              <input type="text" placeholder="Name" class="cat-name" required style="padding:8px;border-radius:6px;border:1px solid #ccc;min-width:160px;">
+              <input type="number" step="0.01" placeholder="Price" class="cat-price" required style="padding:8px;border-radius:6px;border:1px solid #ccc;min-width:100px;">
+              <input type="url" placeholder="Image URL (optional)" class="cat-image" style="padding:8px;border-radius:6px;border:1px solid #ccc;min-width:200px;">
+              <button type="submit" class="cat-add-btn" style="padding:8px 12px;border-radius:6px;background:#ffcc66;border:none;cursor:pointer;">Add to ${category.name}</button>
+            `;
+
+            addForm.addEventListener('submit', function(e) {
+              e.preventDefault();
+              const name = this.querySelector('.cat-name').value.trim();
+              const price = parseFloat(this.querySelector('.cat-price').value);
+              const image_url = this.querySelector('.cat-image').value.trim();
+              const btn = this.querySelector('button');
+
+              if (!name || isNaN(price)) {
+                alert('Please provide name and price');
+                return;
+              }
+
+              btn.disabled = true;
+              const originalText = btn.textContent;
+              btn.textContent = 'Adding...';
+
+              fetch('http://localhost:5000/api/menu', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, price, description: '', category: key, image_url })
+              })
+                .then(res => res.json())
+                .then(data => {
+                  alert('Item added to ' + category.name + '!');
+                  this.reset();
+                  loadMenu();
+                })
+                .catch(err => {
+                  console.error('Add failed:', err);
+                  alert('Failed to add item.');
+                })
+                .finally(() => {
+                  btn.disabled = false;
+                  btn.textContent = originalText;
+                });
+            });
+
+            categoryDiv.appendChild(addForm);
+            container.appendChild(categoryDiv);
+        });
+      })
+      .catch(err => console.error("Failed to load menu:", err));
+  }
+
+  // Global add form removed - use per-category add forms
+
+
+  function editMenuItem(id, field, value) {
+    fetch(`http://localhost:5000/api/menu/${id}`)
+      .then(res => {
+        if (!res.ok) throw new Error(`Failed to fetch item: ${res.status}`);
+        return res.json();
+      })
+      .then(original => {
+        // Merge updates
+        const updated = { ...original, [field]: value };
+
+        fetch(`http://localhost:5000/api/menu/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: updated.name,
+            price: updated.price,
+            description: updated.description,
+            category: updated.category,
+            image_url: updated.image_url
+          })
+        })
+          .then(res => {
+            if (!res.ok) throw new Error(`Failed to update: ${res.status}`);
+            return res.json();
+          })
+          .then(data => {
+            console.log("Update response:", data);
+            if (data.updated) {
+              console.log("✅ Updated:", field);
+              loadMenu();
+            }
+          })
+          .catch(err => console.error("Update error:", err));
+      })
+      .catch(err => console.error("Fetch error:", err));
+  }
+
+  // Delete Menu Item
+  function deleteMenuItem(id) {
+    if (!confirm("Are you sure you want to delete this item?")) return;
+
+    fetch(`http://localhost:5000/api/menu/${id}`, { method: "DELETE" })
+      .then(res => {
+        console.log("Delete response status:", res.status);
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        return res.json();
+      })
+      .then(data => {
+        console.log("Delete response data:", data);
+        if (data.deleted > 0) {
+          alert("✅ Item deleted successfully!");
+          loadMenu();
+        } else {
+          alert("❌ Failed to delete item.");
+        }
+      })
+      .catch(err => {
+        console.error("Delete error:", err);
+        alert("Error deleting item: " + err.message);
+      });
+  }
+    // Load orders on page load
+    loadOrders();
+    loadMenu();
+  </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen - Shopkeeper Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+    
+    .login-box {
+      background: var(--white);
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    
+    .login-box h2 {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    
+    .login-box p {
+      color: #64748B;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+    
+    .login-box input {
+      width: 100%;
+      padding: 0.95rem;
+      margin: 0.8rem 0;
+      border: 2px solid #E0E7FF;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .login-box input:focus {
+      outline: none;
+      border-color: #6366F1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    
+    .login-box button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .login-box button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3);
+    }
+    
+    #error {
+      color: #EF4444;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Shopkeeper Portal</h2>
+    <p>Manage Your Orders & Menu</p>
+    <input type="password" id="password" placeholder="Enter Password" />
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+  </div>
+
+  <script>
+    const SHOPKEEPER_PASSWORD = "canteen123"; // ✅ Change this to your secret password
+
+    function login() {
+      const entered = document.getElementById("password").value;
+      if (entered === SHOPKEEPER_PASSWORD) {
+        // Store session in browser (localStorage)
+        localStorage.setItem("shopkeeperAuth", "true");
+        window.location.href = "shopkeeper.html"; // Redirect to shopkeeper page
+      } else {
+        document.getElementById("error").innerText = "Invalid password!";
+      }
+    }
+  </script>
+</body>
+</html>

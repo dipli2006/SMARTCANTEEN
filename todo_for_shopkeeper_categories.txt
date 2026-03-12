@@ -1,0 +1,5 @@
+Plan:
+1. Add per-category add form under each category in `public/shopkeeper.html` loadMenu rendering.
+2. Form submits POST to `/api/menu` with fixed category (key).
+3. Reset and reload menu after successful addition.
+4. Test by adding an item in a category.

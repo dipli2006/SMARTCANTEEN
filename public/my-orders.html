@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Canteen - My Orders</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      background-color: #F8F9FA;
+    }
+    
+    .orders-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    .orders-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .orders-header h1 {
+      color: #FF6B6B;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .new-order-btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background: linear-gradient(135deg, #4ECDC4 0%, #45B8AF 100%);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .new-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(78, 205, 196, 0.3);
+    }
+    
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .order-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .order-card:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #F0F0F0;
+    }
+    
+    .order-id {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #2C3E50;
+    }
+    
+    .order-status {
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      color: white;
+      font-weight: 700;
+    }
+    
+    .order-items {
+      margin: 1.5rem 0;
+    }
+    
+    .order-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    
+    .item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    
+    .item-name {
+      font-weight: 600;
+      color: #2C3E50;
+    }
+    
+    .item-qty {
+      font-size: 0.9rem;
+      color: #7F8C8D;
+    }
+    
+    .item-price {
+      font-weight: 700;
+      color: #FF6B6B;
+      text-align: right;
+    }
+    
+    .order-footer {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #F0F0F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .order-total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #FF6B6B;
+    }
+    
+    .download-btn {
+      background: linear-gradient(135deg, #4ECDC4 0%, #45B8AF 100%);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+    }
+    
+    .order-date {
+      font-size: 0.85rem;
+      color: #7F8C8D;
+      margin-top: 0.8rem;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .empty-state p {
+      color: #7F8C8D;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .empty-state a {
+      display: inline-block;
+      background: linear-gradient(135deg, #FF6B6B 0%, #e74c3c 100%);
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    
+    .empty-state a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🍽️ SMART CANTEEN</div>
+    <nav id="user-nav">
+      <a href="main.html">🏠 Home</a>
+      <a id="my-orders-link" href="my-orders.html" class="hidden">📦 My Orders</a>
+    </nav>
+  </header>
+
+  <div class="orders-container">
+    <div class="orders-header">
+      <h1>📦 My Orders</h1>
+      <a href="order.html" class="new-order-btn">🛒 Place New Order</a>
+    </div>
+    
+    <div class="orders-list" id="ordersList">
+      <div class="empty-state">
+        <p>⏳ Loading your orders...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const userId = localStorage.getItem("userId");
+    const rollno = localStorage.getItem("rollno");
+
+    // Show "My Orders" link if user is logged in
+    document.addEventListener("DOMContentLoaded", () => {
+      const myOrdersLink = document.getElementById("my-orders-link");
+      
+      if (userId && myOrdersLink) {
+        myOrdersLink.classList.remove("hidden");
+      }
+    });
+
+    function loadOrders() {
+      if (!userId) {
+        document.getElementById("ordersList").innerHTML = '<div class="empty-state"><p>❌ You must be logged in to view your orders.</p><a href="index.html">← Go to Login</a></div>';
+        return;
+      }
+
+      fetch(`http://localhost:5000/api/orders/${userId}?t=${Date.now()}`, {
+        cache: "no-store"
+      })
+        .then(res => {
+          if (!res.ok) throw new Error("Failed to fetch orders");
+          return res.json();
+        })
+        .then(orders => {
+          const ordersList = document.getElementById("ordersList");
+          ordersList.innerHTML = "";
+
+          if (!orders || orders.length === 0) {
+            ordersList.innerHTML = '<div class="empty-state"><p>📭 No orders found yet.</p><a href="order.html">🛒 Place an Order</a></div>';
+            return;
+          }
+
+          orders.forEach(order => {
+            const div = document.createElement("div");
+            div.className = "order-card";
+            
+            const itemsHTML = order.items.map(item => `
+              <div class="order-item">
+                <div class="item-details">
+                  <div class="item-name">${item.name}</div>
+                  <div class="item-qty">Qty: ${item.quantity}</div>
+                </div>
+                <div class="item-price">₹${item.subtotal.toFixed(2)}</div>
+              </div>
+            `).join('');
+            
+            div.innerHTML = `
+              <div class="order-header">
+                <div class="order-id">Order #${order.order_id.toString().padStart(5, '0')}</div>
+                <div class="order-status" style="background: ${getStatusColor(order.status)}">${order.status}</div>
+              </div>
+              <div class="order-rollno" style="padding: 0.8rem 0; border-bottom: 1px solid #F0F0F0; color: #666; font-size: 0.9rem;">
+                <strong>Roll No:</strong> ${rollno || 'N/A'}
+              </div>
+              <div class="order-items">
+                ${itemsHTML}
+              </div>
+              <div class="order-footer">
+                <div class="order-total">Total: ₹${order.total.toFixed(2)}</div>
+                <button class="download-btn" onclick="downloadReceipt(${order.order_id}, ${order.total}, '${order.status}', '${order.created_at}', '${rollno}')">📥 Download Receipt</button>
+              </div>
+              <div class="order-date">Ordered: ${new Date(order.created_at).toLocaleString()}</div>
+            `;
+            ordersList.appendChild(div);
+          });
+        })
+        .catch(err => {
+          console.error("Error loading orders:", err);
+          document.getElementById("ordersList").innerHTML = '<div class="empty-state"><p>⚠️ Failed to load orders. Please try again.</p></div>';
+        });
+    }
+
+    function getStatusColor(status) {
+      switch(status.toLowerCase()) {
+        case 'pending': return '#FFA726';
+        case 'preparing': return '#42A5F5';
+        case 'ready': return '#66BB6A';
+        case 'completed': return '#228B22';
+        case 'cancelled': return '#EF5350';
+        default: return '#757575';
+      }
+    }
+
+    function downloadReceipt(orderId, total, status, date, customerRollno) {
+      const orderDate = new Date(date).toLocaleString();
+      
+      const orderCard = event.target.closest('.order-card');
+      const itemsText = Array.from(orderCard.querySelectorAll('.order-item')).map(item => {
+        const name = item.querySelector('.item-name').textContent;
+        const qty = item.querySelector('.item-qty').textContent;
+        const price = item.querySelector('.item-price').textContent;
+        return `${name} | ${qty} | ${price}`;
+      }).join('\n');
+
+      const receiptContent = `
+╔══════════════════════════════════╗
+║      SMART CANTEEN - RECEIPT     ║
+╚══════════════════════════════════╝
+
+Order ID:     #${orderId.toString().padStart(5, '0')}
+Roll No:      ${customerRollno || 'N/A'}
+Date:         ${orderDate}
+Status:       ${status}
+
+──────────────────────────────────
+ITEMS:
+──────────────────────────────────
+${itemsText}
+
+──────────────────────────────────
+TOTAL:        ₹${total.toFixed(2)}
+──────────────────────────────────
+
+Thank you for your order!
+      `;
+
+      const element = document.createElement('a');
+      element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(receiptContent));
+      element.setAttribute('download', `receipt_${orderId}.txt`);
+      element.style.display = 'none';
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+
+    loadOrders();
+    setInterval(loadOrders, 5000);
+  </script>
+</body>
+</html>
